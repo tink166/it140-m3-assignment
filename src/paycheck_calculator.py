@@ -1,18 +1,17 @@
-"""TODO: Replace with a one-line summary of the optional program (<73 chars).
+"""Calculate weekly paycheck with regular and overtime hours beyond 40 hours
 
 Input:
-    TODO: Replace with the major input, including its type and source.
+    """Hours worked, enetered by the user as a numeric value."""
 
 Process:
-    TODO: Replace with a brief description of the major processing.
+    Reads the hours worked and calculates regular pay for up to 40 hours plus overtime pay at $30/hour for hours beyond 40.
 
 Output:
-    TODO: Replace with the major output, including its destination.
+    """The weekly paycheck mount, displayed to the user in the console."""
 
 Typical usage example:
-    TODO: Replace with an original hours-worked input example.
-    TODO: Replace with the resulting paycheck output for your example.
-"""
+    Enter hours worked:45
+    Weekly paycheck:$1,150.00
 
 # === Constants ===
 REGULAR_RATE = 20
@@ -24,11 +23,16 @@ REGULAR_HOURS_LIMIT = 40
 def main() -> None:
     """Run the optional paycheck calculator practice program."""
 
-    # TODO: Replace with code to obtain hours worked in a numeric form.
+   hours_worked = float(input("Enter hours worked: "))
 
-    # TODO: Replace with decision branching and processing from your design.
+   if hours_worked <= REGULAR_HOURS_LIMIT:
+        paycheck = hours_worked * REGULAR_RATE
+   else:
+        regular_pay = REGULAR_HOURS_LIMIT * REGULAR_RATE
+        overtime_pay = (hours_worked - REGULAR_HOURS_LIMIT) * OVERTIME_RATE
+        paycheck = regular_pay + overtime_pay
 
-    # TODO: Replace with code to display the calculated weekly paycheck.
+    print(f"Weekly paycheck: ${paycheck:.2f}")
 
 
 # === Main Guard ===
@@ -37,4 +41,4 @@ if __name__ == "__main__":
 
 
 # === References ===
-# TODO: Add APA-style reference for outside help you used, or delete this line.
+AI. (11/28/2026). From https://github.com/GC-STEM/it140-m3-assignment/edit/main/src/paycheck_calculator.py
