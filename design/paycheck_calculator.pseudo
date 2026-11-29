@@ -10,15 +10,25 @@
 
 START paycheck_calculator
 
-    TODO: Obtain the required program input.
+# Weekly paycheck calculation. 
+# Input hours worked and hourly pay. For hours over 40, overtime pay is 1.5x hour rate.
 
-    IF TODO: Specify the condition for the applicable pay rule.
-        TODO: List the processing steps for the true decision path.
-    ELSE
-        TODO: List the processing steps for the false decision path.
-    ENDIF
+PUT "Enter the number of hours worked this week:"
+GET hours_worked
 
-    TODO: Output the calculated weekly paycheck.
+PUT "Enter the hourly pay rate:"
+GET hourly_rate
+
+IF hours_worked > 40:
+    LET regular_pay = 40 * hourly_pay_rate
+    LET overtime_hours = hours_worked - 40
+    LET overtime_pay = overtime_hours * hourly_pay_rate * 1.5
+    LET weekly_paycheck  regular_pay + overtime_pay
+ELSE:
+    LET weekly_paycheck = hours_worked * hourly_pay_rate
+ENDIF
+
+PUT "Weekly paycheck: $" + weekly_paycheck
 
 END paycheck_calculator
 
